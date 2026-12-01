@@ -374,22 +374,22 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
       <li><strong>The Candle Pour</strong>, EDGE District: walk in and blend your own candle from 100+ fragrance oils.</li>
       <li><a href="https://moreanartscenter.org/classes-5/clay" target="_blank" rel="noopener">Morean Center for Clay</a>: one-time Throw &amp; Fire sessions on Saturdays by appointment ($75), plus the weekly workshops above.</li>
       <li><a href="https://stpetecatalyst.com/events/stained-glass-make-take-workshop/" target="_blank" rel="noopener">Glass of Life</a>, Historic Uptown: beginner stained-glass make-and-take workshops.</li>
-      <li><strong>Imagine Museum</strong>, 1901 Central Ave: monthly candle and stained-glass workshops ($45–$60), plus live music Fridays. Free for local heroes plus a guest all November.</li>
-      <li><a href="https://creativepinellas.org/event/craft-club-cinema-50-first-dates/" target="_blank" rel="noopener">Craft Club Cinema</a> at Green Light Cinema: a monthly Sunday screening where you bring your knitting or craft project. November's film wasn't posted yet.</li>
-      <li><strong>Ferg's Sports Bar</strong>: November is on the calendar above. Coming in December: Lou Gramm (Dec 4), St. Pete Gift Grab (Dec 8) and Twisted Sister (Dec 11), plus the usual trivia, open jam and football nights. <a href="https://fergssportsbar.com/upcoming-events/" target="_blank" rel="noopener">Full Ferg's calendar</a>.</li>
-      <li><strong>Moxy St. Pete</strong> has hosted Latin dance nights on Thursdays, worth checking their Eventbrite for November dates.</li>
+      <li><strong>Imagine Museum</strong>, 1901 Central Ave: monthly candle and stained-glass workshops ($45–$60), plus live music Fridays.</li>
+      <li><a href="https://creativepinellas.org/event/craft-club-cinema-50-first-dates/" target="_blank" rel="noopener">Craft Club Cinema</a> at Green Light Cinema: a monthly Sunday screening where you bring your knitting or craft project. Check their page for this month's film.</li>
+      <li><strong>Ferg's Sports Bar</strong>: their shows are on the calendar above, plus the usual trivia, open jam and football nights. <a href="https://fergssportsbar.com/upcoming-events/" target="_blank" rel="noopener">Full Ferg's calendar</a>.</li>
+      <li><strong>Moxy St. Pete</strong> has hosted Latin dance nights on Thursdays, worth checking their Eventbrite for upcoming dates.</li>
     </ul>
   </section>
 
   <section class="notes">
     <h2>About this calendar</h2>
     <ul>
-      <li>Compiled November 2, 2026 from organizer sites, Meetup, Eventbrite, the St. Pete Chamber calendar, Visit St. Pete/Clearwater, St. Pete Catalyst, I Love the 'Burg, St. Pete Pier and race listings.</li>
+      <li>Last updated <span id="lastUpdated">December 1, 2026</span> from organizer sites, Meetup, Eventbrite, the St. Pete Chamber calendar, Visit St. Pete/Clearwater, St. Pete Catalyst, I Love the 'Burg, St. Pete Pier and race listings.</li>
       <li>Instagram and Facebook pages can't be read automatically, so groups that post schedules only there (Sunrise Crew, Pinellas Run Club, Off Balanced) link to their page; check their latest post before heading out.</li>
       <li><strong>On SweatPals</strong>, most St. Pete schedules only load inside the app. Worth following there: <a href="https://sweatpals.com/host/St_Pete_SUP" target="_blank" rel="noopener">St. Pete SUP</a> (free sunset paddles off North Shore), <a href="https://sweatpals.com/host/local__studios" target="_blank" rel="noopener">Local: A Lagree Fitness Studio</a> (free community walks from Perry's Porch) and Club Track (listed above).</li>
-      <li><strong>I Love the 'Burg</strong> only showed listings through Nov 7 when this was compiled; later weeks appear on their site each Thursday.</li>
+      <li><strong>I Love the 'Burg</strong> posts new weeks each Thursday; the Friday update picks them up.</li>
       <li><strong>RSVP</strong> links go to the registration, ticket or signup page. Where a group doesn't take RSVPs, the event says "Just show up." Get Fit St. Pete classes need a free Get Fit membership, which the link covers.</li>
-      <li>Events marked <strong>Verify</strong> run on a fixed pattern (first Tuesday, second Saturday) and their November dates were worked out from it.</li>
+      <li>Events marked <strong>Verify</strong> run on a fixed pattern (first Tuesday, second Saturday) and their dates were worked out from it.</li>
     </ul>
   </section>
 
@@ -455,8 +455,8 @@ const L = {
 // Weekly series. dow: 0=Sun..6=Sat. rsvp:null means drop-in.
 const WEEKLY = [
   {dow:1, t:"Sunrise Crew — free HIIT", c:"workout", time:"6:30 AM", loc:"Elva Rouse Park (by North Shore Park)", note:"Free community HIIT group started in 2023: bodyweight circuits before sunrise, plus socials and challenges. No signup; follow @sunrisecrewstpete for weather calls and events.", url:L.sunrisePod, rsvp:L.sunrise, rsvpLabel:"Follow on Instagram", free:true},
-  {dow:5, t:"Sunrise Crew — free HIIT", c:"workout", time:"6:30 AM", loc:"Elva Rouse Park (by North Shore Park)", note:"Same free sunrise workout, Friday edition. The day after Thanksgiving (Nov 27) may be off; check their Instagram.", url:L.sunrisePod, rsvp:L.sunrise, rsvpLabel:"Follow on Instagram", free:true},
-  {dow:1, t:"Movement Mondays at the Pier", c:"workout", time:"7:00–9:00 PM", loc:"St. Pete Pier", note:"Free, weekly, sober and family-friendly movement night on the Pier. Listed every Monday in November (Nov 2, 9, 16, 23, 30).", url:"https://stpetepier.org/event/movement-mondays/2026-11-02/", rsvp:"https://stpetepier.org/event/movement-mondays/2026-11-02/", rsvpLabel:"Pier listing", free:true},
+  {dow:5, t:"Sunrise Crew — free HIIT", c:"workout", time:"6:30 AM", loc:"Elva Rouse Park (by North Shore Park)", note:"Same free sunrise workout, Friday edition. Holiday weeks may be off; check their Instagram.", url:L.sunrisePod, rsvp:L.sunrise, rsvpLabel:"Follow on Instagram", free:true},
+  {dow:1, t:"Movement Mondays at the Pier", c:"workout", time:"7:00–9:00 PM", loc:"St. Pete Pier", note:"Free, weekly, sober and family-friendly movement night on the Pier. Check the Pier listing around holidays.", url:"https://stpetepier.org/event/movement-mondays/2026-11-02/", rsvp:"https://stpetepier.org/event/movement-mondays/2026-11-02/", rsvpLabel:"Pier listing", free:true},
   {dow:0, t:"727FIT Sandy Sunday", c:"workout", time:"8:00–9:15 AM", loc:"Upham Beach Park, St. Pete Beach", note:"Beach workout on the sand. Donation-based (from $5) via SweatPals.", url:"https://sweatpals.com/event/sandy-sunday-727fit/2026-09-13", rsvp:"https://sweatpals.com/event/sandy-sunday-727fit/2026-09-13", rsvpLabel:"RSVP on SweatPals"},
   {dow:5, t:"Friday Stairs", c:"workout", time:"7:00 AM", loc:"Tampa Convention Center stairs, Tampa", note:"Free trainer-led HIIT on the stairs with 200+ people: stair runs, burpees, partner carries.", url:"https://tampamagazines.com/sunrise-sweat/", rsvp:"https://www.instagram.com/fridaystairs/", rsvpLabel:"@fridaystairs", free:true},
   {dow:1, t:"St. Pete Running Co. group run", c:"workout", time:"6:30 PM", loc:"St. Pete Running Company, 6986 22nd Ave N", note:"Free, casual 5K route for runners and walkers of all paces. First-timers get a $10 store gift card.", url:L.runclubs, rsvp:L.sprc, rsvpLabel:"RSVP on Meetup", free:true},
@@ -465,7 +465,7 @@ const WEEKLY = [
   {dow:4, t:"Pinellas Run Club", c:"workout", time:"6:00–6:30 PM", loc:"Start spot posted on their Instagram", note:"Free community club with 1, 2 and 3-mile routes, 'the space for your pace.' Sign their waiver once before your first run.", url:"https://stpeterunningco.com/what-are-the-different-running-clubs-in-st-pete/", rsvp:"https://www.pinellasrunclub.com/", rsvpLabel:"Join & waiver", free:true},
   {dow:2, t:"Run St. Pete — morning group run", c:"workout", time:"6:30 AM", loc:"St. Pete Running Company & Coffee", note:"Free early group run from the running shop's coffee spot.", url:L.sprc, rsvp:L.sprc, rsvpLabel:"RSVP on Meetup", free:true},
   {dow:6, t:"Run St. Pete — Saturday group run", c:"workout", time:"7:30 AM", loc:"St. Pete Running Company & Coffee", note:"Free Saturday group run, all paces.", url:L.sprc, rsvp:L.sprc, rsvpLabel:"RSVP on Meetup", free:true},
-  {dow:3, t:"Fit2Run Run Club", c:"workout", time:"6:15 meet · 6:30 PM run", loc:"Fit2Run downtown, Central Ave (last Wednesday at Green Bench Brewing)", note:"Free weekly fun run, all paces. The last Wednesday of the month (Nov 25) moves to Green Bench; confirm on their Facebook group, especially Thanksgiving week.", url:"https://www.strava.com/clubs/242068", rsvp:"https://www.thetampacalendar.com/events/fit2run-st-petersburg-run-club", rsvpLabel:"Details", free:true},
+  {dow:3, t:"Fit2Run Run Club", c:"workout", time:"6:15 meet · 6:30 PM run", loc:"Fit2Run downtown, Central Ave (last Wednesday at Green Bench Brewing)", note:"Free weekly fun run, all paces. The last Wednesday of the month moves to Green Bench; confirm on their Facebook group around holidays.", url:"https://www.strava.com/clubs/242068", rsvp:"https://www.thetampacalendar.com/events/fit2run-st-petersburg-run-club", rsvpLabel:"Details", free:true},
   {dow:1, t:"Run Club Mondays", c:"workout", time:"6:00 PM", loc:"Game of Fitness, St. Petersburg", note:"Free Monday run club from the Game of Fitness gym.", url:"https://www.thetampacalendar.com/events/run-club-mondays-trailside-run-club", rsvp:"https://www.thetampacalendar.com/events/run-club-mondays-trailside-run-club", rsvpLabel:"Details", free:true},
   {dow:1, t:"The Cage Stroll", c:"workout", time:"6:30 PM", loc:"Cage Brewing, St. Petersburg", note:"Free Monday social walk from the brewery. Good if you'd rather walk than run.", url:"https://www.thetampacalendar.com/events/the-cage-stroll-mondays", rsvp:"https://www.thetampacalendar.com/events/the-cage-stroll-mondays", rsvpLabel:"Details", free:true},
   {dow:2, t:"Get Fit: FitLot Outdoor Circuit", c:"workout", time:"8:30 AM", loc:"AARP FitLot, Booker Creek Park, 2300 13th Ave N", note:"Free one-hour outdoor circuit class from the city's Healthy St. Pete program. Needs the free Get Fit membership.", url:"https://www.thetampacalendar.com/events/fit2run-st-petersburg-run-club", rsvp:"https://www.healthystpetefl.com/get-fit/", rsvpLabel:"Get Fit signup", free:true},
@@ -486,9 +486,9 @@ const WEEKLY = [
   {dow:1, t:"Ferg's Trivia Night", c:"games", time:"7:00 PM", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"Free team trivia; top three teams win $30/$20/$10 in Ferg's Bucks. Monday Night Football on every screen.", url:"https://fergssportsbar.com/upcoming-events/", rsvp:"https://fergssportsbar.com/upcoming-events/", rsvpLabel:"Ferg's calendar", free:true},
   {dow:4, t:"Ferg's Trivia Night", c:"games", time:"7:00 PM", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"Free Thursday team trivia (skipped on Rays home-game nights), plus Thursday Night Football.", url:"https://fergssportsbar.com/upcoming-events/", rsvp:"https://fergssportsbar.com/upcoming-events/", rsvpLabel:"Ferg's calendar", free:true},
   {dow:3, t:"Ferg's Open Jam Mic Night", c:"music", time:"7:00–11:00 PM", loc:"Ferg's patio, 1320 Central Ave", note:"Weekly open jam on the patio. Bring an instrument or your voice.", url:"https://fergssportsbar.com/upcoming-events/", rsvp:null, free:true},
-  {dow:0, t:"Miller Lite Challenge at Ferg's", c:"games", time:"12:00–5:00 PM", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"Sunday football-day Miller Lite Challenge at Ferg's. Listed every Sunday in November.", url:"https://fergssportsbar.com/event/miller-lite-challenge/2026-11-08/", rsvp:null},
+  {dow:0, t:"Miller Lite Challenge at Ferg's", c:"games", time:"12:00–5:00 PM", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"Sunday football-day Miller Lite Challenge at Ferg's. Runs on football Sundays.", url:"https://fergssportsbar.com/event/miller-lite-challenge/2026-11-08/", rsvp:null},
   {dow:1, t:"Monday Night Football at Ferg's", c:"community", time:"All day", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"MNF on every screen, with trivia at 7.", url:"https://fergssportsbar.com/event/monday-night-football/2026-11-09/", rsvp:null, free:true},
-  {dow:4, t:"Thursday Night Football at Ferg's", c:"community", time:"All day", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"TNF on the screens, with trivia at 7. Thanksgiving (Nov 26) is still listed.", url:"https://fergssportsbar.com/event/thursday-night-football/2026-11-12/", rsvp:null, free:true},
+  {dow:4, t:"Thursday Night Football at Ferg's", c:"community", time:"All day", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"TNF on the screens, with trivia at 7. During football season.", url:"https://fergssportsbar.com/event/thursday-night-football/2026-11-12/", rsvp:null, free:true},
   {dow:3, t:"Dink & Disco at Ferg's", c:"community", time:"6:00–9:00 PM", loc:"Ferg's Sports Bar, 1320 Central Ave", note:"Weekly pickleball-meets-disco night at Ferg's.", url:"https://www.meetdaisy.co/calendars/ferg-s-sports-bar-grill", rsvp:"https://www.meetdaisy.co/calendars/ferg-s-sports-bar-grill", rsvpLabel:"Details"},
   {dow:5, t:"Open Mic Night at Pee-pa's Garage", c:"music", time:"7:00–10:00 PM", loc:"Pee-pa's Garage Craft Brewery, 6340 49th St N, Pinellas Park", note:"Weekly open mic at the brewery; bring your songs.", url:"https://ilovetheburg.com/?p=60564", rsvp:null, free:true, area:"pinellas"},
   {dow:6, t:"Saturday Morning Market", c:"community", time:"9:00 AM–2:00 PM", loc:"Al Lang Stadium lot, 100 1st Ave SE", note:"St. Pete's weekly market: local farmers, food, makers and live music.", url:L.smm, rsvp:null, free:true}
@@ -699,7 +699,7 @@ const GROUPS = [
   {head:"Singles", c:"arts", items:[
     {t:"St. Cupid", h:"saintxcupid", d:"St. Pete singles events. Dates are posted on Instagram.", links:[]},
     {t:"Thursday", h:"thursday.tampa", d:"The Thursday dating app's in-person singles parties; Tampa Bay events are announced on the app and Instagram.", links:[]},
-    {t:"Meet Your Maybe", h:"meet.yourmaybe", d:"Singles mixers around Tampa Bay; check their posts for November.", links:[]},
+    {t:"Meet Your Maybe", h:"meet.yourmaybe", d:"Singles mixers around Tampa Bay; check their posts for upcoming dates.", links:[]},
     {t:"Sweet Life with Aimee", h:"sweetlifewithaimee", d:"Reviews and rates local singles events. Useful for picking which ones are worth it.", links:[]},
     {t:"Also on Eventbrite", h:null, d:"Pre-Dating speed dating at The Cordova Inn (next listed Dec 16), Single Awareness Dinners (monthly, ladies edition), Pitch-a-Friend Tampa Bay.", links:[["Browse","https://www.eventbrite.com/fr_CH/d/fl--clearwater/singles/"],["Pitch-a-Friend","https://ilovetheburg.com/pitch-a-friend-tampa-bay"]]}
   ]},
@@ -728,8 +728,34 @@ function renderGroups(){
   });
 }
 
-const HOLIDAYS = {"2026-11-03":"Election Day","2026-11-11":"Veterans Day","2026-11-26":"Thanksgiving"};
-const MONTHS = [{y:2026,m:10}];
+// Holidays are computed for any year, so nothing needs editing when the month changes.
+// HOLIDAY_EXTRA is for one-off local dates (e.g. {"2027-02-09":"Mardi Gras"}).
+const HOLIDAY_EXTRA = {};
+function nthDow(y,m,dow,n){ const f=new Date(y,m,1).getDay(); return 1+((dow-f+7)%7)+7*(n-1); }
+function lastDow(y,m,dow){ const last=new Date(y,m+1,0); return last.getDate()-((last.getDay()-dow+7)%7); }
+function holidaysFor(y){
+  const k=(m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`, h={};
+  h[k(0,1)]="New Year's Day"; h[k(0,nthDow(y,0,1,3))]="MLK Day"; h[k(1,14)]="Valentine's Day";
+  h[k(1,nthDow(y,1,1,3))]="Presidents' Day"; h[k(2,17)]="St. Patrick's Day"; h[k(4,nthDow(y,4,0,2))]="Mother's Day";
+  h[k(4,lastDow(y,4,1))]="Memorial Day"; h[k(5,nthDow(y,5,0,3))]="Father's Day"; h[k(5,19)]="Juneteenth";
+  h[k(6,4)]="Independence Day"; h[k(8,nthDow(y,8,1,1))]="Labor Day"; h[k(9,31)]="Halloween";
+  if (y%2===0) h[k(10,nthDow(y,10,1,1)+1)]="Election Day";
+  h[k(10,11)]="Veterans Day"; h[k(10,nthDow(y,10,4,4))]="Thanksgiving";
+  h[k(11,24)]="Christmas Eve"; h[k(11,25)]="Christmas"; h[k(11,31)]="New Year's Eve";
+  return h;
+}
+// Months shown: always starts at the current month (rolls over by itself on the 1st),
+// plus next month, plus any later month that already has dated events.
+const MONTHS = (() => {
+  const now = new Date(), out = [];
+  for (let i=0;i<2;i++){ const d=new Date(now.getFullYear(), now.getMonth()+i, 1); out.push({y:d.getFullYear(), m:d.getMonth()}); }
+  const lastKey = EVENTS.reduce((a,e)=> (e.e||e.s) > a ? (e.e||e.s) : a, "");
+  if (lastKey){ const [ly,lm]=lastKey.split("-").map(Number);
+    let d=new Date(now.getFullYear(), now.getMonth()+2, 1);
+    while (d.getFullYear()*12+d.getMonth() <= ly*12+lm-1 && out.length<6){ out.push({y:d.getFullYear(), m:d.getMonth()}); d=new Date(d.getFullYear(), d.getMonth()+1, 1); } }
+  return out;
+})();
+const HOLIDAYS = Object.assign({}, ...[...new Set(MONTHS.map(x=>x.y))].map(holidaysFor), HOLIDAY_EXTRA);
 let mi = 0;
 const active = new Set(Object.keys(CATS));
 let showRec = true, showWeekly = false;
@@ -1043,6 +1069,9 @@ document.getElementById("prev").onclick = () => { if (mi>0){ mi--; render(); } }
 document.getElementById("next").onclick = () => { if (mi<MONTHS.length-1){ mi++; render(); } };
 document.getElementById("recToggle").onchange = e => { showRec = e.target.checked; render(); };
 document.getElementById("weeklyToggle").onchange = e => { showWeekly = e.target.checked; render(); };
+// Safety net: if this month has no dated events yet, show the weekly series on the calendar so it's never empty.
+(() => { const {y,m}=MONTHS[0], pre=`${y}-${pad(m+1)}`;
+  if (!EVENTS.some(e => (e.s||"").startsWith(pre) || ((e.s||"") < pre && (e.e||"") >= pre))){ showWeekly = true; const t=document.getElementById("weeklyToggle"); if (t) t.checked = true; render(); } })();
 
 /* ---------- Submit + verify ---------- */
 const SUBMIT_URL = "https://tally.so/r/e5Mz6E";
