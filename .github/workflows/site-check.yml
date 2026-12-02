@@ -1,0 +1,38 @@
+name: Site check
+
+# 1) Every change to the site: make sure the page still loads with no errors.
+# 2) The last week of every month: make sure next month already has events.
+#    If it doesn't, open a GitHub issue (GitHub emails you) so it gets filled in.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 14 25-31 * *"   # ~10 AM Eastern, days 25–31 of each month
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save playwright@1 && npx playwright install --with-deps chromium
+      - id: check
+        run: node scripts/check-site.mjs next-month
+      - name: Warn if next month is thin
+        if: github.event_name != 'push' && steps.check.outputs.low == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MONTH: ${{ steps.check.outputs.next_month }}
+          COUNT: ${{ steps.check.outputs.next_count }}
+        run: |
+          title="Calendar needs events for $MONTH"
+          if gh issue list --state open --search "\"$title\" in:title" --json number --jq 'length' | grep -q '^0$'; then
+            gh issue create --title "$title" --body "whatsontampabay.com only has $COUNT dated events for $MONTH. The monthly Claude update runs on the 28th; if this is still open after that, ask Claude to run the monthly calendar build. Close this issue once next month is filled in."
+          fi
