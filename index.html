@@ -76,6 +76,35 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
 .chip[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c);font-weight:600}
 .chip.all{--c:var(--ink)}
 .chip .sm{display:none}
+.chip .ic{font-size:15px;line-height:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.finder{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.frow{display:flex;gap:12px;align-items:flex-start}
+.flab{flex:0 0 52px;padding-top:8px;font:700 12px var(--body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.frow .filters,.frow .tabs{flex:1;min-width:0}
+.mtabs{display:flex;gap:8px;flex-wrap:wrap}
+.mtabs button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:700 16px var(--display);cursor:pointer}
+.mtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+details.more summary{cursor:pointer;color:var(--muted);font-size:14px}
+details.more .toggles{margin-top:8px}
+/* every layout: list first, weekly one day at a time, groups collapsed */
+.wrap>*{order:5}
+.wrap>header{order:0}
+.wrap>.cal{order:1}
+.wrap>.agenda{order:2}
+.wrap>section[aria-labelledby="wTitle"]{order:3}
+.wrap>.news{order:9}
+.daypick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.daypick button{min-width:64px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 10px;font:600 13px var(--body);display:grid;justify-items:center;gap:1px;cursor:pointer}
+.daypick button small{font:500 11px var(--body);color:var(--muted)}
+.daypick button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.daypick button.on small{color:var(--bg);opacity:.8}
+#wboard{grid-template-columns:1fr}
+#wboard .wcol{display:none}
+#wboard .wcol.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+#wboard .wcol h3{display:none}
+#groupsBtn{display:inline-block}
+#groupsWrap:not(.open) #groups{display:none}
 .chip.all[aria-pressed="true"]{background:var(--ink);color:#fff}
 .chip.all[aria-pressed="true"] .dot{display:none}
 .findbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -196,7 +225,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
   .row .side{grid-column:2;flex-direction:row;align-items:center}
 }
 @media (max-width:480px){ .wboard{grid-template-columns:1fr} }
-.daypick,.mobile-only,#toTop,.mcal{display:none}
+.mobile-only,#toTop,.mcal{display:none}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px}
 .mgrid .dow{font:600 11px var(--body);color:var(--muted);text-align:center;padding:2px 0 4px;text-transform:uppercase;letter-spacing:.04em}
 .mgrid button{border:none;background:transparent;color:var(--ink);border-radius:10px;padding:6px 0 5px;display:grid;justify-items:center;gap:3px;cursor:pointer;font:600 15px var(--body);min-height:44px}
@@ -234,7 +263,17 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
   .monthbar .m{font-size:21px}
   .count{flex-basis:100%;font-size:13.5px}
   /* weekly: one day at a time */
-  .daypick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 4px;padding:2px 14px}
+  .daypick{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 4px;padding:2px 14px}
+  .daypick button{flex:1 0 auto;min-width:46px}
+  details.more{display:none}
+  .finder{padding:12px;gap:9px}
+  .frow{flex-direction:column;gap:4px}
+  .flab{flex:none;padding:0}
+  #whenChips{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:7px}
+  .mtabs button{font-size:15px;padding:7px 14px}
+  #agenda.range .dayblock{display:grid;border-top:1px solid var(--line);padding-top:10px}
+  #agenda.range .dayblock .date{display:block}
+  .agenda.range #mhead,.agenda.range .mcal{display:none}
   .daypick::-webkit-scrollbar{display:none}
   .daypick button{flex:1 0 auto;min-width:46px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:6px 8px;font:600 13px var(--body);display:grid;justify-items:center;gap:1px;cursor:pointer}
   .daypick button small{font:500 11px var(--body);color:var(--muted)}
@@ -291,22 +330,28 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
   <header>
     <div class="eyebrow">St. Pete · Tampa · Pinellas County</div>
     <h1>What's on in <span class="sun" id="cityName">St. Pete</span></h1>
-    <p class="lede">Business meetups, free community workouts, wellness, arts and festivals in St. Pete, Tampa and around Pinellas. Use the tabs to switch areas, search, or tap a type to see only that. Tap any event for details, the RSVP link and an add-to-calendar button.</p>
-    <div class="tabs" id="areaTabs" role="tablist" aria-label="Location"></div>
+    <p class="lede">Free workouts, networking, wellness, arts, music and game nights across Tampa Bay. Pick what you're into and when — tap any event for details and RSVP.</p>
+    <div class="finder">
+      <div class="findbar"><input type="search" id="q" placeholder="Search: yoga, trivia, run club, Dunedin…" aria-label="Search events"><button type="button" class="linkbtn" id="clearAll" hidden>Clear filters ✕</button></div>
+      <div class="frow"><span class="flab">What</span><div class="filters" id="filters" role="group" aria-label="Show only these types"></div></div>
+      <div class="frow"><span class="flab">When</span><div class="filters" id="whenChips" role="group" aria-label="When"></div></div>
+      <div class="frow"><span class="flab">Where</span><div class="tabs" id="areaTabs" role="tablist" aria-label="Location"></div></div>
+      <div class="frow"><span class="flab">Cost</span><div class="filters" id="pfilters" role="group" aria-label="Show only this cost"></div></div>
+    </div>
     <div class="monthbar">
-      <button class="navbtn" id="prev" aria-label="Previous month">&#8592;</button>
-      <span class="m" id="monthLabel"></span>
-      <button class="navbtn" id="next" aria-label="Next month">&#8594;</button>
+      <button class="navbtn" id="prev" aria-label="Previous month" hidden>&#8592;</button>
+      <span class="m sr" id="monthLabel"></span>
+      <div class="mtabs" id="monthTabs" role="tablist" aria-label="Month"></div>
+      <button class="navbtn" id="next" aria-label="Next month" hidden>&#8594;</button>
       <span class="count" id="count"></span>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="https://tally.so/r/e5Mz6E" target="_blank" rel="noopener">+ Submit an event</a><a class="btn" id="newsJump" href="#newsletter">✉ Weekly newsletter</a></div>
-    <div class="findbar"><input type="search" id="q" placeholder="Search events, places or groups…" aria-label="Search events"><button type="button" class="linkbtn" id="clearAll" hidden>Clear filters ✕</button></div>
-    <div class="filters" id="filters" role="group" aria-label="Show only these types"></div>
-    <div class="filters" id="pfilters" role="group" aria-label="Show only this cost"></div>
-    <div class="toggles">
-      <label class="toggle" for="recToggle"><input type="checkbox" id="recToggle" checked> Include monthly series (dates calculated)</label>
-      <label class="toggle" for="weeklyToggle"><input type="checkbox" id="weeklyToggle"> Show weekly meetups on the calendar too</label>
-    </div>
+    <details class="more"><summary>More options</summary>
+      <div class="toggles">
+        <label class="toggle" for="recToggle"><input type="checkbox" id="recToggle" checked> Include monthly series (dates calculated)</label>
+        <label class="toggle" for="weeklyToggle"><input type="checkbox" id="weeklyToggle"> Show weekly meetups on the calendar too</label>
+      </div>
+    </details>
   </header>
 
   <section class="weekly" aria-labelledby="wTitle">
@@ -377,7 +422,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
   <section class="weekly" id="groupsWrap" aria-labelledby="gTitle">
     <h2 id="gTitle">Groups you follow</h2>
     <p class="sub">These crews post dates on Instagram first, often only a week or two out. What's below is what could be confirmed outside Instagram; tap through for this month's drops.</p>
-    <button type="button" class="btn mobile-only" id="groupsBtn" aria-expanded="false">Show groups ▾</button>
+    <button type="button" class="btn" id="groupsBtn" aria-expanded="false">Show groups ▾</button>
     <div class="wboard" id="groups" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
   </section>
 
@@ -438,13 +483,13 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
 
 <script>
 const CATS = {
-  business:  {label:"Business & networking", short:"Business", color:"var(--c-business)"},
-  workout:   {label:"Workouts & run clubs", short:"Workouts", color:"var(--c-workout)"},
-  wellness:  {label:"Wellness & races", short:"Wellness",      color:"var(--c-wellness)"},
-  arts:      {label:"Arts & culture", short:"Arts",        color:"var(--c-arts)"},
-  community: {label:"Markets & community", short:"Community",   color:"var(--c-community)"},
-  music:     {label:"Music & festivals", short:"Music",     color:"var(--c-music)"},
-  games:     {label:"Game nights", short:"Games",           color:"var(--c-games)"}
+  business:  {label:"Business & networking", short:"Business", icon:"💼", color:"var(--c-business)"},
+  workout:   {label:"Workouts & run clubs", short:"Workouts", icon:"🏃", color:"var(--c-workout)"},
+  wellness:  {label:"Wellness & races", short:"Wellness", icon:"🧘",      color:"var(--c-wellness)"},
+  arts:      {label:"Arts & culture", short:"Arts", icon:"🎨",        color:"var(--c-arts)"},
+  community: {label:"Markets & community", short:"Community", icon:"🛍️",   color:"var(--c-community)"},
+  music:     {label:"Music & festivals", short:"Music", icon:"🎶",     color:"var(--c-music)"},
+  games:     {label:"Game nights", short:"Games", icon:"🎲",           color:"var(--c-games)"}
 };
 
 // Shared links
@@ -798,6 +843,39 @@ const areaOf = e => e.area || (TAMPA_RE.test(e.loc || "") ? "tampa" : PINELLAS_R
 const inArea = e => area === "all" || areaOf(e) === area;
 const allWeekly = () => WEEKLY.concat(COMMUNITY_WEEKLY);
 let query = "";
+const WHENS = {upcoming:"Upcoming", today:"Today", weekend:"This weekend", week:"Next 7 days", month:"Whole month"};
+let when = "upcoming";
+const isPhone = () => matchMedia("(max-width:760px)").matches;
+function addDays(dt,n){ const d=new Date(dt); d.setDate(d.getDate()+n); return d; }
+function keyOf(dt){ return key(dt.getFullYear(), dt.getMonth(), dt.getDate()); }
+// Date range the list shows, as [startKey, endKey]
+function whenRange(){
+  const now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const {y,m}=MONTHS[mi], ms=new Date(y,m,1), me=new Date(y,m+1,0);
+  if (when==="today") return [keyOf(t), keyOf(t)];
+  if (when==="week") return [keyOf(t), keyOf(addDays(t,6))];
+  if (when==="weekend"){ const dow=t.getDay(); const fri = dow===0 ? addDays(t,-2) : dow===6 ? addDays(t,-1) : addDays(t,5-dow); const st = fri < t ? t : fri; return [keyOf(st), keyOf(addDays(fri,2))]; }
+  if (when==="upcoming" && !isPhone()) return [keyOf(ms < t ? t : ms), keyOf(me)];
+  return [keyOf(ms), keyOf(me)];
+}
+function buildWhen(){
+  const f=document.getElementById("whenChips"); f.innerHTML="";
+  for (const [k,v] of Object.entries(WHENS)){
+    const b=document.createElement("button"); b.type="button"; b.className="chip"; b.id="w-"+k; b.style.setProperty("--c","var(--accent)");
+    b.textContent=v;
+    b.onclick=()=>{ when=k; if (k!=="upcoming" && k!=="month") mi=0; render(); document.getElementById("aTitle").scrollIntoView({behavior:"smooth",block:"start"}); };
+    f.appendChild(b);
+  }
+}
+function buildMonthTabs(){
+  const t=document.getElementById("monthTabs"); t.innerHTML="";
+  MONTHS.forEach(({y,m},i)=>{
+    const b=document.createElement("button"); b.type="button"; b.setAttribute("role","tab"); b.id="m-"+i;
+    b.textContent=new Date(y,m,1).toLocaleDateString("en-US",{month:"long"}) + (y!==new Date().getFullYear()? " "+y : "");
+    b.onclick=()=>{ mi=i; if (when!=="upcoming") when="month"; render(); };
+    t.appendChild(b);
+  });
+}
 const textOf = e => [e.t, e.loc, e.note, e.time].join(" ").toLowerCase();
 const passes = e => active.has(e.c) && activePrice.has(priceOf(e)) && inArea(e) && (!query || query.split(/\s+/).every(w => textOf(e).includes(w)));
 const allCats = () => active.size === Object.keys(CATS).length;
@@ -863,9 +941,8 @@ function buildAreaTabs(){
 }
 function buildPriceFilters(){
   const f = document.getElementById("pfilters"); f.innerHTML = "";
-  const lab = document.createElement("span"); lab.className="count"; lab.textContent="Cost:"; f.appendChild(lab);
   const a = document.createElement("button"); a.className="chip all"; a.type="button"; a.id="p-all";
-  a.innerHTML = `<span class="dot"></span>Any cost`;
+  a.innerHTML = `Any cost`;
   a.onclick = () => { Object.keys(PRICES).forEach(k => activePrice.add(k)); render(); };
   f.appendChild(a);
   for (const [k,v] of Object.entries(PRICES)){
@@ -881,14 +958,14 @@ function buildFilters(){
   const f = document.getElementById("filters");
   f.innerHTML = "";
   const a = document.createElement("button"); a.className="chip all"; a.type="button"; a.id="f-all";
-  a.innerHTML = `<span class="dot"></span>All<span class="lg">&nbsp;types</span>`;
+  a.innerHTML = `✨ All<span class="lg"> types</span>`;
   a.onclick = () => { Object.keys(CATS).forEach(k => active.add(k)); render(); };
   f.appendChild(a);
   for (const [k,v] of Object.entries(CATS)){
     const b = document.createElement("button");
     b.className="chip"; b.type="button"; b.id="f-"+k;
     b.style.setProperty("--c", v.color);
-    b.innerHTML = `<span class="dot"></span><span class="lg">${v.label}</span><span class="sm">${v.short}</span>`;
+    b.innerHTML = `<span class="ic" aria-hidden="true">${v.icon}</span><span class="lg">${v.label}</span><span class="sm">${v.short}</span>`;
     b.onclick = () => { pick(active, Object.keys(CATS), k); render(); };
     f.appendChild(b);
   }
@@ -942,9 +1019,16 @@ function render(){
   const {y,m} = MONTHS[mi];
   document.getElementById("monthLabel").textContent = new Date(y,m,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
   document.getElementById("prev").disabled = mi===0;
+  document.querySelectorAll("#monthTabs button").forEach((b,i)=>{ b.classList.toggle("on", i===mi); b.setAttribute("aria-selected", i===mi); });
+  document.querySelectorAll("#whenChips .chip").forEach(c => c.setAttribute("aria-pressed", c.id==="w-"+when));
+  const [ra, rb] = whenRange(), ranged = !(when==="upcoming" || when==="month");
+  const mname = new Date(y,m,1).toLocaleDateString("en-US",{month:"long"});
+  document.getElementById("aTitle").textContent = when==="upcoming" ? `Coming up in ${mname}` : when==="month" ? `All of ${mname}` : WHENS[when];
+  document.getElementById("agenda").classList.toggle("range", ranged);
+  document.querySelector("section.agenda").classList.toggle("range", ranged);
   document.getElementById("next").disabled = mi===MONTHS.length-1;
   document.querySelectorAll("#filters .chip").forEach(c => c.setAttribute("aria-pressed", c.id==="f-all" ? allCats() : (!allCats() && active.has(c.id.slice(2)))));
-  document.getElementById("clearAll").hidden = allCats() && allPrices() && !query;
+  document.getElementById("clearAll").hidden = allCats() && allPrices() && !query && when==="upcoming" && area==="all";
   document.getElementById("cityName").textContent = area === "tampa" ? "Tampa" : area === "stpete" ? "St. Pete" : area === "pinellas" ? "Pinellas" : "Tampa Bay";
   document.querySelectorAll("#areaTabs .tab").forEach(b => { const on = b.id === "a-" + area; b.setAttribute("aria-selected", on); b.classList.toggle("on", on); });
   document.querySelectorAll("#pfilters .chip").forEach(c => c.setAttribute("aria-pressed", c.id==="p-all" ? allPrices() : (!allPrices() && activePrice.has(c.id.slice(2)))));
@@ -973,7 +1057,7 @@ function render(){
       const more = document.createElement("button");
       more.className="more"; more.type="button";
       more.textContent = `+${list.length-MAX} more`;
-      more.onclick = () => document.getElementById("day-"+k)?.scrollIntoView({behavior:"smooth",block:"start"});
+      more.onclick = () => { if (!document.getElementById("day-"+k)){ when="month"; render(); } document.getElementById("day-"+k)?.scrollIntoView({behavior:"smooth",block:"start"}); };
       cell.appendChild(more);
     }
     grid.appendChild(cell);
@@ -981,13 +1065,16 @@ function render(){
 
   const ag = document.getElementById("agenda");
   ag.innerHTML = "";
-  for (let d=1; d<=days; d++){
-    const k = key(y,m,d);
-    const list = evs.filter(e => onDay(e,k)).sort(sortDay);
+  const rangeEvs = ranged ? EVENTS.concat(COMMUNITY).filter(e => (showRec || !e.rec) && passes(e)) : evs;
+  for (let dt=parse(ra); keyOf(dt)<=rb; dt=addDays(dt,1)){
+    const k = keyOf(dt), d = dt.getDate();
+    let list = rangeEvs.filter(e => onDay(e,k));
+    if (ranged && showWeekly) list = list.concat(allWeekly().filter(w => w.dow===dt.getDay() && passes(w)).map(w => ({...w, s:k, weekly:true, rec:true})));
+    list.sort(sortDay);
     if (!list.length) continue;
     const blk = document.createElement("div");
     blk.className="dayblock" + (k < todayKey ? " past" : ""); blk.id="day-"+k;
-    blk.innerHTML = `<div class="date"><small>${parse(k).toLocaleDateString("en-US",{weekday:"short"})}</small><b>${d}</b>${HOLIDAYS[k]?`<small style="color:var(--accent)">${HOLIDAYS[k]}</small>`:""}</div><div class="rows"></div>`;
+    blk.innerHTML = `<div class="date"><small>${parse(k).toLocaleDateString("en-US",{weekday:"short", month: ranged && k.slice(0,7)!==ra.slice(0,7) || ranged ? "short" : undefined})}</small><b>${d}</b>${HOLIDAYS[k]?`<small style="color:var(--accent)">${HOLIDAYS[k]}</small>`:""}</div><div class="rows"></div>`;
     const rows = blk.querySelector(".rows");
     list.forEach(e => {
       const r = document.createElement("div");
@@ -1002,7 +1089,10 @@ function render(){
     });
     ag.appendChild(blk);
   }
-  if (!ag.children.length) ag.innerHTML = `<p class="lede">No events match these filters. Turn a category back on above.</p>`;
+  if (!ag.children.length) ag.innerHTML = `<p class="lede">Nothing matches yet. Try <b>All types</b>, <b>Any cost</b> or a different day — and check the weekly meetups below.</p>`;
+  const shown = new Set([...ag.querySelectorAll(".row .t")].map(x=>x.textContent)).size ? ag.querySelectorAll(".row").length : 0;
+  const wk = allWeekly().filter(passes).length;
+  document.getElementById("count").textContent = (ranged || (when==="upcoming" && !isPhone()) ? `${shown} event${shown===1?"":"s"} shown` : `${n} dated events in ${mname}`) + ` · ${wk} weekly meetups`;
   renderMcal(y,m,evs,todayKey);
 }
 let selDay = null;
@@ -1103,7 +1193,7 @@ document.addEventListener("keydown", ev => { if (ev.key==="Escape") closeDetail(
 document.getElementById("prev").onclick = () => { if (mi>0){ mi--; render(); } };
 document.getElementById("next").onclick = () => { if (mi<MONTHS.length-1){ mi++; render(); } };
 document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
-document.getElementById("clearAll").onclick = () => { Object.keys(CATS).forEach(k=>active.add(k)); Object.keys(PRICES).forEach(k=>activePrice.add(k)); query=""; document.getElementById("q").value=""; render(); };
+document.getElementById("clearAll").onclick = () => { Object.keys(CATS).forEach(k=>active.add(k)); Object.keys(PRICES).forEach(k=>activePrice.add(k)); query=""; document.getElementById("q").value=""; when="upcoming"; area="all"; mi=0; render(); };
 document.getElementById("recToggle").onchange = e => { showRec = e.target.checked; render(); };
 document.getElementById("weeklyToggle").onchange = e => { showWeekly = e.target.checked; render(); };
 // Safety net: if this month has no dated events yet, show the weekly series on the calendar so it's never empty.
@@ -1322,6 +1412,8 @@ try { const a = localStorage.getItem("stpete-area"); if (a && AREAS[a]) area = a
 buildAreaTabs();
 buildFilters();
 buildPriceFilters();
+buildWhen();
+buildMonthTabs();
 renderGroups();
 render();
 initDb();
