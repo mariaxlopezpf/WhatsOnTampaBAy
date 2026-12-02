@@ -1,0 +1,50 @@
+# Event sources — What's On Tampa Bay
+
+Every weekly and monthly update must check **every source below** and end its summary with
+"Checked N of M sources" plus any it couldn't reach. Add new sources here (one line each).
+Area rules: St. Pete, Tampa (city only) and Pinellas County. Skip anything outside (e.g. Seffner, Brandon, Pasco).
+
+## Big calendars (check every run)
+- Meetup (St. Pete / Tampa / Pinellas groups) — https://www.meetup.com/find/?location=us--fl--St.%20Petersburg
+- Eventbrite — https://www.eventbrite.com/d/fl--st-petersburg/events/
+- I Love the 'Burg — https://ilovetheburg.com/events/
+- The Tampa Calendar — https://www.thetampacalendar.com/
+- St. Pete Catalyst events — https://stpetecatalyst.com/events/
+- Visit St. Pete/Clearwater events — https://www.visitstpeteclearwater.com/events
+- That's So Tampa — https://thatssotampa.com/
+- Global Nerdy (Tampa Bay tech/business) — https://www.globalnerdy.com/category/tampa-bay/
+- St. Pete Pier — https://stpetepier.org/events/
+
+## Business & networking
+- City of St. Pete / St. Pete Chamber calendar — https://business.stpete.com/eventcalendar
+- St. Pete Innovation District — https://www.stpeteinnovationdistrict.com/events
+- St. Pete Greenhouse (1 Million Cups, workshops) — https://stpetegreenhouse.com/1mc/ · https://stpetegreenhouse.com/calendar/
+- GrowFL (Tampa Bay) — https://growfl.com/growflevents/category/tampa-bay/
+- Alignable St. Pete Meet-Up (1st Wednesday) — https://www.alignable.com/groups/alignable-alliance-of-palm-harbor-fl/events/st-pete-meet-up-aug-2026
+- St. Pete Women's Chamber luncheons (Zeffy) — https://www.zeffy.com/organizations/st-petersburg-womens-chamber-of-commerce
+
+## Workouts, races & wellness
+- Healthy St. Pete / Get Fit (free city classes) — https://www.stpeteparksrec.org/programs___events/healthy-stpete/fitness_classes.php · signup https://www.healthystpetefl.com/get-fit/
+- SweatPals — https://sweatpals.com/
+- Endurance Grid (races) — https://www.endurancegrid.com/races/florida/saint-petersburg
+- Race Roster — https://raceroster.com/search?q=st%20petersburg
+- St. Pete Running Co — https://stpeterunningco.com/what-are-the-different-running-clubs-in-st-pete/
+- St. Pete Yoga Fest — http://stpeteyogafest.com/
+
+## Arts, music, culture & food
+- St. Pete Arts Alliance / Second Saturday ArtWalk — https://stpeteartsalliance.org/artwalk
+- Imagine Museum — https://www.imaginemuseum.com/ (events also on St. Pete Catalyst)
+- Green Light Cinema — https://greenlightcinema.com/ (Beer Garden Movie Nights at Green Bench, Craft Club Cinema)
+- Creative Pinellas — https://creativepinellas.org/
+- Morean Arts Center — https://moreanartscenter.org/
+- AR Workshop St. Pete — https://www.arworkshop.com/stpetersburg/
+- Armature Works (Tampa) — https://www.armatureworks.com/all-events/
+- Savor the 'Burg — https://savortheburg.com/
+- St. Pete Country Fest — https://stpetecountryfest.com/
+- Ferg's Sports Bar — https://fergssportsbar.com/upcoming-events/
+
+## Checked but outside the area
+- The Cove Tampa — https://www.thecovetampa.com/ (Seffner, outside the coverage area; list only if they host something in Tampa proper)
+
+## Instagram-only (can't be read automatically)
+Sunrise Crew, Pinellas Run Club, Off Balanced, St. Cupid, Thursday, Meet Your Maybe — keep as "check their Instagram" links unless Maria sends dates.
