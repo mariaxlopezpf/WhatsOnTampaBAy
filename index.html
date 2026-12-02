@@ -72,7 +72,17 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
 .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{--c:var(--muted);display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--c);background:transparent;color:var(--ink);padding:6px 12px;border-radius:999px;font:500 14px var(--body);cursor:pointer}
 .chip .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.chip[aria-pressed="false"]{opacity:.45;border-style:dashed}
+.chip{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:var(--c);font-weight:600}
+.chip.all{--c:var(--ink)}
+.chip .sm{display:none}
+.chip.all[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip.all[aria-pressed="true"] .dot{display:none}
+.findbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.findbar input{flex:1 1 220px;min-width:0;padding:9px 14px;border:1.5px solid var(--line, #d5dbd9);border-radius:999px;font:400 15px var(--body);background:#fff;color:var(--ink)}
+.findbar input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.linkbtn{background:none;border:0;color:var(--accent);font:600 14px var(--body);cursor:pointer;padding:6px 4px}
+.linkbtn[hidden]{display:none}
 .toggles{display:flex;gap:16px;flex-wrap:wrap}
 .toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
 .toggle input{accent-color:var(--accent);width:16px;height:16px}
@@ -217,6 +227,9 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
   .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:2px 14px}
   .filters::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;font-size:13.5px;padding:6px 11px}
+  #filters,#pfilters{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:7px}
+  #filters .chip .lg{display:none} #filters .chip .sm{display:inline}
+  #filters .chip,#pfilters .chip{padding:6px 10px;gap:6px}
   .toggles{gap:6px 14px;font-size:13.5px}
   .monthbar .m{font-size:21px}
   .count{flex-basis:100%;font-size:13.5px}
@@ -278,7 +291,7 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
   <header>
     <div class="eyebrow">St. Pete · Tampa · Pinellas County</div>
     <h1>What's on in <span class="sun" id="cityName">St. Pete</span></h1>
-    <p class="lede">Business meetups, free community workouts, wellness, arts and festivals in St. Pete, Tampa and around Pinellas. Use the tabs to switch areas. Tap any event for details, the RSVP link and an add-to-calendar button.</p>
+    <p class="lede">Business meetups, free community workouts, wellness, arts and festivals in St. Pete, Tampa and around Pinellas. Use the tabs to switch areas, search, or tap a type to see only that. Tap any event for details, the RSVP link and an add-to-calendar button.</p>
     <div class="tabs" id="areaTabs" role="tablist" aria-label="Location"></div>
     <div class="monthbar">
       <button class="navbtn" id="prev" aria-label="Previous month">&#8592;</button>
@@ -287,8 +300,9 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
       <span class="count" id="count"></span>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="https://tally.so/r/e5Mz6E" target="_blank" rel="noopener">+ Submit an event</a><a class="btn" id="newsJump" href="#newsletter">✉ Weekly newsletter</a></div>
-    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
-    <div class="filters" id="pfilters" role="group" aria-label="Filter by cost"></div>
+    <div class="findbar"><input type="search" id="q" placeholder="Search events, places or groups…" aria-label="Search events"><button type="button" class="linkbtn" id="clearAll" hidden>Clear filters ✕</button></div>
+    <div class="filters" id="filters" role="group" aria-label="Show only these types"></div>
+    <div class="filters" id="pfilters" role="group" aria-label="Show only this cost"></div>
     <div class="toggles">
       <label class="toggle" for="recToggle"><input type="checkbox" id="recToggle" checked> Include monthly series (dates calculated)</label>
       <label class="toggle" for="weeklyToggle"><input type="checkbox" id="weeklyToggle"> Show weekly meetups on the calendar too</label>
@@ -424,13 +438,13 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
 
 <script>
 const CATS = {
-  business:  {label:"Business & networking", color:"var(--c-business)"},
-  workout:   {label:"Workouts & run clubs", color:"var(--c-workout)"},
-  wellness:  {label:"Wellness & races",      color:"var(--c-wellness)"},
-  arts:      {label:"Arts & culture",        color:"var(--c-arts)"},
-  community: {label:"Markets & community",   color:"var(--c-community)"},
-  music:     {label:"Music & festivals",     color:"var(--c-music)"},
-  games:     {label:"Game nights",           color:"var(--c-games)"}
+  business:  {label:"Business & networking", short:"Business", color:"var(--c-business)"},
+  workout:   {label:"Workouts & run clubs", short:"Workouts", color:"var(--c-workout)"},
+  wellness:  {label:"Wellness & races", short:"Wellness",      color:"var(--c-wellness)"},
+  arts:      {label:"Arts & culture", short:"Arts",        color:"var(--c-arts)"},
+  community: {label:"Markets & community", short:"Community",   color:"var(--c-community)"},
+  music:     {label:"Music & festivals", short:"Music",     color:"var(--c-music)"},
+  games:     {label:"Game nights", short:"Games",           color:"var(--c-games)"}
 };
 
 // Shared links
@@ -783,11 +797,22 @@ const PINELLAS_RE = /clearwater|dunedin|largo|palm harbor|safety harbor|tarpon|m
 const areaOf = e => e.area || (TAMPA_RE.test(e.loc || "") ? "tampa" : PINELLAS_RE.test(e.loc || "") ? "pinellas" : "stpete");
 const inArea = e => area === "all" || areaOf(e) === area;
 const allWeekly = () => WEEKLY.concat(COMMUNITY_WEEKLY);
+let query = "";
+const textOf = e => [e.t, e.loc, e.note, e.time].join(" ").toLowerCase();
+const passes = e => active.has(e.c) && activePrice.has(priceOf(e)) && inArea(e) && (!query || query.split(/\s+/).every(w => textOf(e).includes(w)));
+const allCats = () => active.size === Object.keys(CATS).length;
+const allPrices = () => activePrice.size === Object.keys(PRICES).length;
+// Tap a type to show only that type; tap more to add them; tap "All" (or the last one again) to reset.
+function pick(set, all, k){
+  if (set.size === all.length) { set.clear(); set.add(k); }
+  else if (set.has(k)) { set.delete(k); if (!set.size) all.forEach(x => set.add(x)); }
+  else set.add(k);
+}
 function visible(){
   const {y,m} = MONTHS[mi];
   let list = EVENTS.concat(COMMUNITY).filter(e => showRec || !e.rec);
   if (showWeekly) list = list.concat(expandWeekly(y,m));
-  return list.filter(e => active.has(e.c) && activePrice.has(priceOf(e)) && inArea(e));
+  return list.filter(e => passes(e));
 }
 const onDay = (ev,k) => k >= ev.s && k <= (ev.e || ev.s);
 // Start time in minutes from midnight; all-day first (-1), unknown last (1440)
@@ -839,23 +864,32 @@ function buildAreaTabs(){
 function buildPriceFilters(){
   const f = document.getElementById("pfilters"); f.innerHTML = "";
   const lab = document.createElement("span"); lab.className="count"; lab.textContent="Cost:"; f.appendChild(lab);
+  const a = document.createElement("button"); a.className="chip all"; a.type="button"; a.id="p-all";
+  a.innerHTML = `<span class="dot"></span>Any cost`;
+  a.onclick = () => { Object.keys(PRICES).forEach(k => activePrice.add(k)); render(); };
+  f.appendChild(a);
   for (const [k,v] of Object.entries(PRICES)){
+    if (k === "unknown") continue;
     const b = document.createElement("button"); b.className="chip"; b.type="button"; b.id="p-"+k;
     b.style.setProperty("--c", k==="free" ? "var(--c-workout)" : k==="donation" ? "var(--c-community)" : k==="paid" ? "var(--accent)" : "var(--muted)");
     b.innerHTML = `<span class="dot"></span>${v}`;
-    b.onclick = () => { activePrice.has(k)?activePrice.delete(k):activePrice.add(k); render(); };
+    b.onclick = () => { if (allPrices()) { activePrice.clear(); activePrice.add(k); } else pick(activePrice, Object.keys(PRICES).filter(x=>x!=="unknown"), k); render(); };
     f.appendChild(b);
   }
 }
 function buildFilters(){
   const f = document.getElementById("filters");
   f.innerHTML = "";
+  const a = document.createElement("button"); a.className="chip all"; a.type="button"; a.id="f-all";
+  a.innerHTML = `<span class="dot"></span>All<span class="lg">&nbsp;types</span>`;
+  a.onclick = () => { Object.keys(CATS).forEach(k => active.add(k)); render(); };
+  f.appendChild(a);
   for (const [k,v] of Object.entries(CATS)){
     const b = document.createElement("button");
     b.className="chip"; b.type="button"; b.id="f-"+k;
     b.style.setProperty("--c", v.color);
-    b.innerHTML = `<span class="dot"></span>${v.label}`;
-    b.onclick = () => { active.has(k)?active.delete(k):active.add(k); render(); };
+    b.innerHTML = `<span class="dot"></span><span class="lg">${v.label}</span><span class="sm">${v.short}</span>`;
+    b.onclick = () => { pick(active, Object.keys(CATS), k); render(); };
     f.appendChild(b);
   }
 }
@@ -866,7 +900,7 @@ function renderWeekly(){
   wb.innerHTML = "";
   const dp = document.getElementById("dayPick"); dp.innerHTML = "";
   [1,2,3,4,5,6,0].forEach(dow => {
-    const n = allWeekly().filter(w => w.dow===dow && active.has(w.c) && activePrice.has(priceOf(w)) && inArea(w)).length;
+    const n = allWeekly().filter(w => w.dow===dow && passes(w)).length;
     const pb = document.createElement("button"); pb.type="button"; pb.setAttribute("role","tab");
     pb.className = dow===wkDay ? "on" : ""; pb.setAttribute("aria-selected", dow===wkDay);
     pb.innerHTML = `${DOW[dow].slice(0,3)}<small>${n}</small>`;
@@ -875,7 +909,7 @@ function renderWeekly(){
     const col = document.createElement("div");
     col.className = "wcol" + (dow===wkDay ? " on" : "");
     col.innerHTML = `<h3>${DOW[dow]}</h3>`;
-    const items = allWeekly().filter(w => w.dow===dow && active.has(w.c) && activePrice.has(priceOf(w)) && inArea(w)).sort(sortDay);
+    const items = allWeekly().filter(w => w.dow===dow && passes(w)).sort(sortDay);
     if (!items.length){ col.insertAdjacentHTML("beforeend", `<div class="wempty">Nothing standing</div>`); }
     items.forEach(w => {
       const card = document.createElement("div");
@@ -909,16 +943,17 @@ function render(){
   document.getElementById("monthLabel").textContent = new Date(y,m,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
   document.getElementById("prev").disabled = mi===0;
   document.getElementById("next").disabled = mi===MONTHS.length-1;
-  document.querySelectorAll("#filters .chip").forEach(c => c.setAttribute("aria-pressed", active.has(c.id.slice(2))));
+  document.querySelectorAll("#filters .chip").forEach(c => c.setAttribute("aria-pressed", c.id==="f-all" ? allCats() : (!allCats() && active.has(c.id.slice(2)))));
+  document.getElementById("clearAll").hidden = allCats() && allPrices() && !query;
   document.getElementById("cityName").textContent = area === "tampa" ? "Tampa" : area === "stpete" ? "St. Pete" : area === "pinellas" ? "Pinellas" : "Tampa Bay";
   document.querySelectorAll("#areaTabs .tab").forEach(b => { const on = b.id === "a-" + area; b.setAttribute("aria-selected", on); b.classList.toggle("on", on); });
-  document.querySelectorAll("#pfilters .chip").forEach(c => c.setAttribute("aria-pressed", activePrice.has(c.id.slice(2))));
+  document.querySelectorAll("#pfilters .chip").forEach(c => c.setAttribute("aria-pressed", c.id==="p-all" ? allPrices() : (!allPrices() && activePrice.has(c.id.slice(2)))));
   renderWeekly();
 
   const evs = visible();
   const prefix = `${y}-${pad(m+1)}`;
   const n = evs.filter(e => e.s.startsWith(prefix) || (e.e||"").startsWith(prefix)).length;
-  document.getElementById("count").textContent = `${n} dated events shown · ${allWeekly().filter(w=>active.has(w.c) && activePrice.has(priceOf(w)) && inArea(w)).length} weekly series`;
+  document.getElementById("count").textContent = `${n} dated events shown · ${allWeekly().filter(passes).length} weekly series`;
 
   const grid = document.getElementById("grid");
   grid.innerHTML = "";
@@ -1002,7 +1037,7 @@ function applySel(){
   const has = !!document.getElementById("day-"+selDay);
   const em = document.getElementById("mempty");
   em.classList.toggle("hidden", has); em.textContent = has ? "" : "No dated events this day with these filters.";
-  const wn = allWeekly().filter(w => w.dow===dow && active.has(w.c) && activePrice.has(priceOf(w)) && inArea(w)).length;
+  const wn = allWeekly().filter(w => w.dow===dow && passes(w)).length;
   const wl = document.getElementById("mweekly");
   wl.textContent = wn ? `+ ${wn} weekly meetup${wn>1?"s":""} every ${DOW[dow]}` : "";
   wl.onclick = () => { wkDay = dow; renderWeekly(); document.getElementById("wTitle").scrollIntoView({behavior:"smooth",block:"start"}); };
@@ -1067,6 +1102,8 @@ document.getElementById("scrim").addEventListener("click", ev => { if (ev.target
 document.addEventListener("keydown", ev => { if (ev.key==="Escape") closeDetail(); });
 document.getElementById("prev").onclick = () => { if (mi>0){ mi--; render(); } };
 document.getElementById("next").onclick = () => { if (mi<MONTHS.length-1){ mi++; render(); } };
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById("clearAll").onclick = () => { Object.keys(CATS).forEach(k=>active.add(k)); Object.keys(PRICES).forEach(k=>activePrice.add(k)); query=""; document.getElementById("q").value=""; render(); };
 document.getElementById("recToggle").onchange = e => { showRec = e.target.checked; render(); };
 document.getElementById("weeklyToggle").onchange = e => { showWeekly = e.target.checked; render(); };
 // Safety net: if this month has no dated events yet, show the weekly series on the calendar so it's never empty.
