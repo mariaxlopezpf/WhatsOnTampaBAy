@@ -90,9 +90,17 @@ h2{font-family:var(--display);font-weight:700;font-size:26px;margin:0 0 4px;text
 .mtabs button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 details.more summary{cursor:pointer;color:var(--muted);font-size:14px}
 details.more .toggles{margin-top:8px}
+.today{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.today .thead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.today .thead .sub{color:var(--muted);font-size:14px;margin:0}
+.today .rows{display:grid;gap:8px}
+.today .row.done{opacity:.55}
+.today .more{margin-top:10px}
+.today .ongoing{margin-top:10px;font-size:14px;color:var(--muted)}
 /* every layout: list first, weekly one day at a time, groups collapsed */
 .wrap>*{order:5}
 .wrap>header{order:0}
+.wrap>.today{order:1}
 .wrap>.cal{order:1}
 .wrap>.agenda{order:2}
 .wrap>section[aria-labelledby="wTitle"]{order:3}
@@ -303,6 +311,7 @@ details.more .toggles{margin-top:8px}
   .mcal{display:block}
   .wrap>*{order:5}
   .wrap>header{order:0}
+  .wrap>.today{order:1}
   .wrap>.news{order:9}
   .wrap>.agenda{order:2}
   .wrap>section[aria-labelledby="wTitle"]{order:3}
@@ -356,6 +365,13 @@ details.more .toggles{margin-top:8px}
       </div>
     </details>
   </header>
+
+  <section class="today" id="todayBox" aria-labelledby="tTitle">
+    <div class="thead"><h2 id="tTitle">Happening today</h2><p class="sub" id="tSub"></p></div>
+    <div class="rows" id="todayRows"></div>
+    <div id="todayMore"></div>
+    <div class="ongoing" id="todayOngoing"></div>
+  </section>
 
   <section class="weekly" aria-labelledby="wTitle">
     <h2 id="wTitle">Every week</h2>
@@ -1538,6 +1554,44 @@ function evButton(ev){
   return b;
 }
 
+let todayAll = false;
+function todayRow(e, nowMin){
+  const r = document.createElement("div");
+  const st = startMin(e), done = st>=0 && st<1440 && nowMin - st > 180;
+  r.className="row" + (e.featured?" feat":"") + (done?" done":""); r.style.setProperty("--c", CATS[e.c].color);
+  r.innerHTML = `<span class="bar"></span><button type="button" class="main"><span class="t"></span><span class="meta"></span></button><div class="side">${e.featured?`<span class="tag feat">★ Featured</span>`:""}<span class="tag ${e.weekly?"rec":"ok"}">${CATS[e.c].icon} ${CATS[e.c].short}</span></div>`;
+  r.querySelector(".t").textContent = e.t + (priceOf(e)!=="unknown" ? " · " + PRICES[priceOf(e)] : "");
+  r.querySelector(".meta").textContent = `${e.time} · ${e.loc}`;
+  r.querySelector(".main").onclick = () => openDetail(e);
+  r.querySelector(".side").appendChild(rsvpEl(e));
+  return r;
+}
+function renderToday(){
+  const box = document.getElementById("todayBox"); if (!box) return;
+  const now = new Date(), k = keyOf(now), nowMin = now.getHours()*60 + now.getMinutes();
+  const dated = EVENTS.concat(COMMUNITY).filter(e => (showRec || !e.rec) && passes(e) && onDay(e,k));
+  const ongoing = dated.filter(isLong), single = dated.filter(e => !isLong(e));
+  const wk = allWeekly().filter(w => w.dow===now.getDay() && passes(w)).map(w => ({...w, s:k, weekly:true, rec:true}));
+  const list = single.concat(wk).sort((a,b) => {
+    const da = startMin(a)>=0 && startMin(a)<1440 && nowMin-startMin(a)>180, db = startMin(b)>=0 && startMin(b)<1440 && nowMin-startMin(b)>180;
+    return (da-db) || sortDay(a,b);
+  });
+  document.getElementById("tTitle").textContent = `Happening today · ${now.toLocaleDateString("en-US",{weekday:"long", month:"long", day:"numeric"})}`;
+  document.getElementById("tSub").textContent = list.length ? `${list.length} event${list.length===1?"":"s"}${allCats()&&area==="all"?"":" matching your filters"}` : "";
+  const rows = document.getElementById("todayRows"); rows.innerHTML = "";
+  const LIMIT = isPhone() ? 6 : 10;
+  (todayAll ? list : list.slice(0, LIMIT)).forEach(e => rows.appendChild(todayRow(e, nowMin)));
+  if (!list.length) rows.innerHTML = `<p class="lede" style="margin:0">Nothing today matches your filters. Try <b>All types</b> or another area.</p>`;
+  const more = document.getElementById("todayMore"); more.innerHTML = "";
+  if (list.length > LIMIT){
+    const b = document.createElement("button"); b.type="button"; b.className="btn more";
+    b.textContent = todayAll ? "Show fewer" : `Show all ${list.length} events today`;
+    b.onclick = () => { todayAll = !todayAll; renderToday(); };
+    more.appendChild(b);
+  }
+  const og = document.getElementById("todayOngoing");
+  og.textContent = ongoing.length ? "Also on today: " + ongoing.map(e=>e.t).join(" · ") : "";
+}
 function render(){
   const {y,m} = MONTHS[mi];
   document.getElementById("monthLabel").textContent = new Date(y,m,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
@@ -1556,6 +1610,7 @@ function render(){
   document.querySelectorAll("#areaTabs .tab").forEach(b => { const on = b.id === "a-" + area; b.setAttribute("aria-selected", on); b.classList.toggle("on", on); });
   document.querySelectorAll("#pfilters .chip").forEach(c => c.setAttribute("aria-pressed", c.id==="p-all" ? allPrices() : (!allPrices() && activePrice.has(c.id.slice(2)))));
   renderWeekly();
+  renderToday();
 
   const evs = visible();
   const prefix = `${y}-${pad(m+1)}`;
