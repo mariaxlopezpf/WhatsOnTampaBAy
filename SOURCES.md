@@ -59,3 +59,9 @@ Sunrise Crew, Pinellas Run Club, Off Balanced, St. Cupid, Thursday, Meet Your Ma
 - Open mics: The Tampa Calendar guide — https://www.thetampacalendar.com/guides/open-mics-in-tampa-bay
 - Open mics: Open Jam Events (St. Pete) — https://openjamevents.com/st-petersburg-florida-open-mics-open-jams-live-music-guide
 - Comedy open mics: BayMic — https://www.baymic.com/
+- Jazz: Chewy's Lounge (Tampa) — https://chewyslounge.com/events/
+- Jazz: Donatello San Marco Lounge — https://donatellotampa.com/live-music-jazz-lounge/
+- Jazz: Tampa Jazz Club concerts — https://www.showpass.com/o/tampa-jazz-club/
+- Jazz: Al Downing jam & Tampa jazz listings — https://www.jazznearyou.com/tampa/
+- Theater/comedy/holiday/sports: The Tampa Calendar home & categories — https://www.thetampacalendar.com/
+- Lightning home games & theme nights — https://www.nhl.com/lightning/schedule
