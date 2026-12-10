@@ -10,7 +10,7 @@ Everything lives in `index.html`. Open it on GitHub, click the pencil icon, and 
 - `const WEEKLY` – standing weekly meetups (`dow`: 0 = Sunday … 6 = Saturday)
 - `const EVENTS` – dated events (`s` = start date `YYYY-MM-DD`, optional `e` = end date)
 
-Useful fields: `t` title, `c` category, `time`, `loc` (end with the city), `rsvp` link, `free:true` or `price`, `area` (`"stpete"`, `"tampa"`, `"pinellas"`), `featured:true` for a ★ Featured listing.
+Useful fields: `t` title, `c` category (`business`, `workout`, `wellness`, `arts`, `community`, `market`, `music`, `games`, `openmic`), `time`, `loc` (end with the city), `rsvp` link, `free:true` or `price`, `area` (`"stpete"`, `"tampa"`, `"pinellas"`), `featured:true` for a ★ Featured listing.
 
 Delete a line to remove an event. Commit, and the site updates in about a minute.
 
