@@ -48,3 +48,14 @@ Area rules: St. Pete, Tampa (city only) and Pinellas County. Skip anything outsi
 
 ## Instagram-only (can't be read automatically)
 Sunrise Crew, Pinellas Run Club, Off Balanced, St. Cupid, Thursday, Meet Your Maybe — keep as "check their Instagram" links unless Maria sends dates.
+
+## Concerts, live music & open mics (added Dec 10, 2026)
+- Tampa Bay concert calendar (all venues) — https://www.concertsintampa.com/calendar/
+- Rock Tampa Bay (bar, brewery & resort shows, this week / next week) — https://www.rocktampabay.com/shows/this-week
+- Ruby's Elixir monthly lineup (posted as an image) — https://rubyselixir.com/live-music-schedule/
+- 3 Daughters Brewing — https://3dbrewing.com/events/
+- Cage Brewing — https://www.cagebrewing.com/music
+- Outcast Brewing — https://www.outcastbrewingcompany.com/events-2-1
+- Open mics: The Tampa Calendar guide — https://www.thetampacalendar.com/guides/open-mics-in-tampa-bay
+- Open mics: Open Jam Events (St. Pete) — https://openjamevents.com/st-petersburg-florida-open-mics-open-jams-live-music-guide
+- Comedy open mics: BayMic — https://www.baymic.com/
