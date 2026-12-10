@@ -97,6 +97,14 @@ details.more .toggles{margin-top:8px}
 .today .row.done{opacity:.55}
 .today .more{margin-top:10px}
 .today .ongoing{margin-top:10px;font-size:14px;color:var(--muted)}
+.signup .card{--c:var(--accent);max-width:440px;position:relative}
+.signup .x{position:absolute;top:10px;right:12px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:6px}
+.signup .kicker{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0}
+.signup form{display:grid;gap:10px}
+.signup input{font:500 16px var(--body);padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.signup .btn.primary{justify-content:center;padding:12px 16px;font-size:16px}
+.signup .fine{font-size:13px}
+.signup .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 /* every layout: list first, weekly one day at a time, groups collapsed */
 .wrap>*{order:5}
 .wrap>header{order:0}
@@ -486,6 +494,23 @@ details.more .toggles{margin-top:8px}
   </section>
 </div>
 
+<div class="scrim signup" id="signup" role="dialog" aria-modal="true" aria-labelledby="suTitle">
+  <div class="card">
+    <button class="x" type="button" id="suClose" aria-label="Close">&times;</button>
+    <p class="kicker">Free weekly email</p>
+    <h3 id="suTitle">Never miss what's on in Tampa Bay</h3>
+    <p id="suLede">Every Thursday: the week's best live music, open mics, trivia, markets, free workouts and things to do across St. Pete, Tampa and Pinellas.</p>
+    <form id="suForm" novalidate>
+      <label class="sr" for="suName" style="position:absolute;left:-9999px">First name</label>
+      <input id="suName" name="name" type="text" placeholder="First name" autocomplete="given-name" maxlength="80">
+      <label class="sr" for="suEmail" style="position:absolute;left:-9999px">Email</label>
+      <input id="suEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required maxlength="120">
+      <input class="hp" id="suWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn primary" type="submit" id="suBtn">Send me the weekly picks</button>
+    </form>
+    <p class="fine" id="suHint">Free. Unsubscribe anytime. We never share your email.</p>
+  </div>
+</div>
 <div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="card" id="card">
     <h3 id="dTitle"></h3>
@@ -1712,9 +1737,7 @@ function applySel(){
 }
 (function newsJump(){
   const a = document.getElementById("newsJump"); if (!a) return;
-  a.addEventListener("click", ev => { ev.preventDefault();
-    document.getElementById("newsletter").scrollIntoView({behavior:"smooth",block:"center"});
-    const inp = document.getElementById("nEmail"); if (inp && !inp.disabled) setTimeout(()=>inp.focus({preventScroll:true}), 500); });
+  a.addEventListener("click", ev => { ev.preventDefault(); if (window.openSignup) window.openSignup("button"); });
 })();
 (function mobileUi(){
   const gb = document.getElementById("groupsBtn"), gw = document.getElementById("groupsWrap");
@@ -1797,13 +1820,61 @@ document.addEventListener("click", ev => {
     window.Tally.openPopup(id, { layout:"modal", width:700, autoClose:4000, hiddenFields:hidden });
   } catch(_) { /* fall back to the normal link */ }
 });
+// Email signups: paste the Google Apps Script web app URL (ends in /exec) here.
+// Signups go into the "What's On Tampa Bay Email List" Google Sheet. Setup steps: scripts/email-signup.gs
+const EMAIL_SIGNUP_URL = "";
+(function initSignup(){
+  const box = document.getElementById("signup"); if (!box) return;
+  const form = document.getElementById("suForm"), nm = document.getElementById("suName"), em = document.getElementById("suEmail"),
+        hp = document.getElementById("suWebsite"), btn = document.getElementById("suBtn"), hint = document.getElementById("suHint");
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(_) {} } };
+  const preview = /[?&]signup=1/.test(location.search);
+  let source = "popup", lastFocus = null;
+  const open = (src, email) => {
+    source = src || "popup"; lastFocus = document.activeElement;
+    if (email) em.value = email;
+    box.classList.add("open"); setTimeout(() => (email ? nm : nm).focus(), 50);
+  };
+  const close = () => { box.classList.remove("open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  window.openSignup = open;
+  document.getElementById("suClose").onclick = () => { store.set("wotb_signup_dismissed", String(Date.now())); close(); };
+  box.addEventListener("click", ev => { if (ev.target === box) { store.set("wotb_signup_dismissed", String(Date.now())); close(); } });
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && box.classList.contains("open")) { store.set("wotb_signup_dismissed", String(Date.now())); close(); } });
+  form.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (!em.value.trim() || !em.checkValidity()) { em.reportValidity(); return; }
+    if (!EMAIL_SIGNUP_URL) { hint.textContent = "Signups open soon. Thanks for your patience!"; return; }
+    btn.disabled = true; btn.textContent = "Signing you up…";
+    try {
+      const body = new URLSearchParams({ name: nm.value.trim(), email: em.value.trim(), source, website: hp.value });
+      await fetch(EMAIL_SIGNUP_URL, { method: "POST", mode: "no-cors", body });
+      store.set("wotb_subscribed", "1");
+      document.getElementById("suTitle").textContent = "You're on the list!";
+      document.getElementById("suLede").textContent = "Look for the weekly picks in your inbox on Thursdays.";
+      form.hidden = true; hint.textContent = "";
+      setTimeout(close, 3500);
+    } catch (_) {
+      btn.disabled = false; btn.textContent = "Send me the weekly picks";
+      hint.textContent = "That didn't go through. Please try again.";
+    }
+  });
+  // Auto-open once: after 20 seconds or when the visitor scrolls past the calendar.
+  const dismissed = Number(store.get("wotb_signup_dismissed") || 0);
+  const quiet = store.get("wotb_subscribed") || (Date.now() - dismissed < 14*864e5);
+  if (preview) { setTimeout(() => open("preview"), 600); return; }
+  if (!EMAIL_SIGNUP_URL || quiet) return;
+  let shown = false;
+  const auto = () => { if (shown || document.querySelector(".scrim.open")) return; shown = true; open("popup"); cleanup(); };
+  const onScroll = () => { if (window.scrollY > Math.max(1200, document.body.scrollHeight * 0.35)) auto(); };
+  const t = setTimeout(auto, 20000);
+  const cleanup = () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();
 (function initNews(){
-  const f=document.getElementById("newsForm"), hint=document.getElementById("nHint"), btn=document.getElementById("nBtn"), inp=document.getElementById("nEmail");
+  const f=document.getElementById("newsForm"), inp=document.getElementById("nEmail");
   if(!f) return;
-  if(!NEWSLETTER_URL){ btn.textContent="Coming soon"; btn.disabled=true; inp.disabled=true; btn.style.opacity=.6; hint.textContent="First issue launching soon."; return; }
   f.addEventListener("submit", ev=>{ ev.preventDefault(); if(!inp.checkValidity()){ inp.reportValidity(); return; }
-    window.open(NEWSLETTER_URL + (NEWSLETTER_URL.includes("?")?"&":"?") + "email=" + encodeURIComponent(inp.value.trim()), "_blank", "noopener");
-    hint.textContent="Almost done: confirm in the tab that just opened."; });
+    window.openSignup && window.openSignup("footer", inp.value.trim()); });
 })();
 const safeUrl = u => { try { const x = new URL(String(u||"")); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } };
 const clip = (v,n) => String(v ?? "").slice(0,n);
