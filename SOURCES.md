@@ -74,7 +74,7 @@ Sunrise Crew, Pinellas Run Club, Off Balanced, St. Cupid, Thursday, Meet Your Ma
 - Visit St. Pete/Clearwater cleanup listings — https://www.visitstpeteclearwater.com/event/kpb-gandy-beach-cleanup-monthly-series/53901
 - Adventure Outfitters cleanup dives — https://happeningnext.com/event/cleanup-dive-eid3a0dw9ewun
 - Bird walks: St. Petersburg Audubon field trips — https://www.stpeteaudubon.org/fieldtrips-events
-- Bird walks: Tampa Audubon birding hikes (Hillsborough parks) — https://hcfl.gov/events/birding-hike-with-the-audubon-society
+
 - Nature walks: Pinellas guided walks (Brooker Creek, Weedon Island) — https://pinellas.gov/guided-walks/
 - Nature walks: Weedon Island Preserve tours — https://www.weedonislandpreserve.org/guided-tours.htm
 - Nature walks: Bay Soundings nature tours calendar (Boyd Hill, Moccasin Lake) — https://baysoundings.com/events/category/nature-tours/
