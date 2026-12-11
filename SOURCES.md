@@ -65,3 +65,11 @@ Sunrise Crew, Pinellas Run Club, Off Balanced, St. Cupid, Thursday, Meet Your Ma
 - Jazz: Al Downing jam & Tampa jazz listings — https://www.jazznearyou.com/tampa/
 - Theater/comedy/holiday/sports: The Tampa Calendar home & categories — https://www.thetampacalendar.com/
 - Lightning home games & theme nights — https://www.nhl.com/lightning/schedule
+
+## Eco & volunteer (added Dec 11, 2026) — category `eco`
+- Keep Pinellas Beautiful (all monthly cleanups) — https://www.eventbrite.com/o/keep-pinellas-beautiful-8405310174
+- Keep Tampa Bay Beautiful — https://www.keeptampabaybeautiful.org/
+- Tampa Bay Watch volunteer calendar — https://tampabaywatch.org/get-involved/volunteer/
+- Sweetwater Organic Community Farm events — https://www.eventbrite.com/o/sweetwater-organic-community-farm-8494538430
+- Visit St. Pete/Clearwater cleanup listings — https://www.visitstpeteclearwater.com/event/kpb-gandy-beach-cleanup-monthly-series/53901
+- Adventure Outfitters cleanup dives — https://happeningnext.com/event/cleanup-dive-eid3a0dw9ewun
