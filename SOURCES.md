@@ -78,3 +78,8 @@ Sunrise Crew, Pinellas Run Club, Off Balanced, St. Cupid, Thursday, Meet Your Ma
 - Nature walks: Pinellas guided walks (Brooker Creek, Weedon Island) — https://pinellas.gov/guided-walks/
 - Nature walks: Weedon Island Preserve tours — https://www.weedonislandpreserve.org/guided-tours.htm
 - Nature walks: Bay Soundings nature tours calendar (Boyd Hill, Moccasin Lake) — https://baysoundings.com/events/category/nature-tours/
+
+## Added from the Dec 25, 2026 weekly run
+- Mahaffey Theater shows — https://themahaffey.com/
+- Dunedin Brewery events — https://dunedinbrewery.com/
+- Lightning home schedule (alternate to nhl.com) — https://seatseven.io/nhl/schedule/lightning/
